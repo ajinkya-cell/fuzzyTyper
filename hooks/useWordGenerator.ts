@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { WORD_API_URL, WORD_COUNT_OPTIONS } from '@/lib/constants';
+import { getRandomFallbackWords } from '@/lib/words';
 
 export function useWordGenerator(count: number = WORD_COUNT_OPTIONS[3]) {
   const [words, setWords] = useState<string[]>([]);
@@ -11,16 +12,18 @@ export function useWordGenerator(count: number = WORD_COUNT_OPTIONS[3]) {
   const fetchWords = async () => {
     try {
       setIsLoading(true);
-      const response = await fetch(`${WORD_API_URL}?words=${count}`);
+      const response = await fetch(`${WORD_API_URL}?count=${count}`);
       if (!response.ok) {
         throw new Error('Failed to fetch words');
       }
       const data = await response.json();
       setWords(data);
       setError(null);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load words');
-      setWords([]);
+    } catch {
+      // Even this local route failed — use in-memory fallback
+      console.warn('Word API unreachable, using local fallback words.');
+      setWords(getRandomFallbackWords(count));
+      setError(null);
     } finally {
       setIsLoading(false);
     }
@@ -41,3 +44,5 @@ export function useWordGenerator(count: number = WORD_COUNT_OPTIONS[3]) {
     refreshWords
   };
 }
+
+

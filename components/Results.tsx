@@ -41,72 +41,78 @@ export function Results({
   const errorHeatmap = generateErrorHeatmap(errors);
 
   return (
-    <div className="fixed inset-0 bg-[var(--foreground)]/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-[var(--surface-elevated)] rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-8 md:p-10 border border-[var(--border)] font-sans">
-        <h2 className="font-display text-3xl md:text-4xl font-bold text-center text-[var(--foreground)] mb-8">
-          Results
+    <div className="fixed inset-0 bg-black/70 backdrop-blur-md z-50 flex items-center justify-center p-4">
+      <div className="glass-panel w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl p-8 md:p-10 shadow-2xl animate-in fade-in zoom-in duration-300 font-sans">
+        <h2 className="font-display text-4xl md:text-5xl font-bold text-center text-[var(--foreground)] mb-10 tracking-tight">
+          Test Complete!
         </h2>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-          <div className="bg-[var(--surface)] p-5 rounded-2xl text-center border border-[var(--border)]">
-            <p className="text-xs font-semibold text-[var(--muted)] uppercase tracking-widest">WPM</p>
-            <p className="font-display text-3xl font-bold text-[var(--foreground)] mt-1">{wpm}</p>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-10">
+          <div className="glass-panel p-6 rounded-2xl text-center flex flex-col items-center justify-center transition-all hover:scale-105 duration-300">
+            <p className="text-sm font-medium text-[var(--muted)] mb-1">WPM</p>
+            <p className="font-display text-4xl md:text-5xl font-bold text-[var(--foreground)]">{wpm}</p>
           </div>
 
-          <div className="bg-[var(--surface)] p-5 rounded-2xl text-center border border-[var(--border)]">
-            <p className="text-xs font-semibold text-[var(--muted)] uppercase tracking-widest">Accuracy</p>
-            <p className="font-display text-3xl font-bold text-[var(--foreground)] mt-1">{accuracy}%</p>
+          <div className="glass-panel p-6 rounded-2xl text-center flex flex-col items-center justify-center transition-all hover:scale-105 duration-300">
+            <p className="text-sm font-medium text-[var(--muted)] mb-1">Accuracy</p>
+            <p className="font-display text-4xl md:text-5xl font-bold text-[var(--foreground)]">{accuracy}%</p>
           </div>
 
-          <div className="bg-[var(--surface)] p-5 rounded-2xl text-center border border-[var(--border)]">
-            <p className="text-xs font-semibold text-[var(--muted)] uppercase tracking-widest">Correct</p>
-            <p className="font-display text-3xl font-bold text-[var(--success)] mt-1">{correctChars}</p>
+          <div className="glass-panel p-6 rounded-2xl text-center flex flex-col items-center justify-center transition-all hover:scale-105 duration-300">
+            <p className="text-sm font-medium text-[var(--muted)] mb-1">Correct</p>
+            <p className="font-display text-4xl md:text-5xl font-bold text-[var(--success)]">{correctChars}</p>
           </div>
 
-          <div className="bg-[var(--surface)] p-5 rounded-2xl text-center border border-[var(--border)]">
-            <p className="text-xs font-semibold text-[var(--muted)] uppercase tracking-widest">Incorrect</p>
-            <p className="font-display text-3xl font-bold text-[var(--error)] mt-1">{incorrectChars}</p>
+          <div className="glass-panel p-6 rounded-2xl text-center flex flex-col items-center justify-center transition-all hover:scale-105 duration-300">
+            <p className="text-sm font-medium text-[var(--muted)] mb-1">Incorrect</p>
+            <p className="font-display text-4xl md:text-5xl font-bold text-[var(--error)]">{incorrectChars}</p>
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6 mb-8">
-          <div className="bg-[var(--surface)] rounded-2xl p-5 border border-[var(--border)]">
-            <h3 className="font-display text-xl font-semibold text-[var(--foreground)] mb-4">Time Analysis</h3>
+        <div className="grid md:grid-cols-2 gap-6 mb-10">
+          <div className="bg-[var(--surface)]/50 border border-[var(--border)] rounded-2xl p-6">
+            <h3 className="font-display text-xl font-bold text-[var(--foreground)] mb-6">Speed & Accuracy</h3>
             <ResponsiveContainer width="100%" height={280}>
               <LineChart data={timeAnalysis}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
-                <XAxis dataKey="time" stroke="var(--muted)" fontSize={12} />
-                <YAxis stroke="var(--muted)" fontSize={12} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" opacity={0.5} />
+                <XAxis dataKey="time" stroke="var(--muted)" fontSize={12} tickLine={false} axisLine={false} />
+                <YAxis stroke="var(--muted)" fontSize={12} tickLine={false} axisLine={false} />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: 'var(--surface-elevated)',
                     border: '1px solid var(--border)',
-                    borderRadius: '12px'
+                    borderRadius: '12px',
+                    boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
                   }}
-                  labelStyle={{ color: 'var(--foreground)' }}
+                  itemStyle={{ fontSize: '14px', fontWeight: 600 }}
+                  labelStyle={{ color: 'var(--muted)', marginBottom: '4px' }}
                 />
-                <Legend />
-                <Line type="monotone" dataKey="wpm" stroke="var(--accent)" strokeWidth={2} name="WPM" dot={{ fill: 'var(--accent)' }} />
-                <Line type="monotone" dataKey="accuracy" stroke="var(--success)" strokeWidth={2} name="Accuracy %" dot={{ fill: 'var(--success)' }} />
+                <Legend iconType="circle" />
+                <Line type="monotone" dataKey="wpm" stroke="var(--accent)" strokeWidth={3} name="WPM" dot={false} activeDot={{ r: 6, strokeWidth: 0 }} />
+                <Line type="monotone" dataKey="accuracy" stroke="var(--success)" strokeWidth={3} name="Accuracy %" dot={false} activeDot={{ r: 6, strokeWidth: 0 }} />
               </LineChart>
             </ResponsiveContainer>
           </div>
 
-          <div className="bg-[var(--surface)] rounded-2xl p-5 border border-[var(--border)]">
-            <h3 className="font-display text-xl font-semibold text-[var(--foreground)] mb-4">Error Heatmap</h3>
+          <div className="bg-[var(--surface)]/50 border border-[var(--border)] rounded-2xl p-6">
+            <h3 className="font-display text-xl font-bold text-[var(--foreground)] mb-6">Error Distribution</h3>
             <ResponsiveContainer width="100%" height={280}>
               <BarChart data={errorHeatmap}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
-                <XAxis dataKey="key" stroke="var(--muted)" fontSize={12} />
-                <YAxis stroke="var(--muted)" fontSize={12} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" opacity={0.5} vertical={false} />
+                <XAxis dataKey="key" stroke="var(--muted)" fontSize={12} tickLine={false} axisLine={false} />
+                <YAxis stroke="var(--muted)" fontSize={12} tickLine={false} axisLine={false} allowDecimals={false} />
                 <Tooltip
+                  cursor={{ fill: 'var(--surface)' }}
                   contentStyle={{
                     backgroundColor: 'var(--surface-elevated)',
                     border: '1px solid var(--border)',
-                    borderRadius: '12px'
+                    borderRadius: '12px',
+                    boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
                   }}
+                  itemStyle={{ fontSize: '14px', fontWeight: 600, color: 'var(--error)' }}
+                  labelStyle={{ color: 'var(--muted)', marginBottom: '4px' }}
                 />
-                <Bar dataKey="count" fill="var(--error)" name="Errors" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="count" fill="var(--error)" name="Errors" radius={[4, 4, 4, 4]} barSize={32} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -115,7 +121,7 @@ export function Results({
         <div className="text-center">
           <button
             onClick={onRestart}
-            className="bg-[var(--accent)] text-white px-8 py-4 rounded-2xl font-semibold hover:bg-[var(--accent-hover)] transition-colors shadow-md hover:shadow-lg"
+            className="btn-interactive bg-[var(--accent)] text-white px-10 py-4 rounded-2xl text-lg font-bold shadow-lg shadow-[var(--accent)]/20 hover:shadow-[var(--accent)]/40 hover:bg-[var(--accent-hover)]"
           >
             Try Again
           </button>
